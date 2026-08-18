@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>archive_01</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #111;
+      color: #eee;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 650px;
+      text-align: center;
+    }
+
+    .label {
+      font-size: 12px;
+      letter-spacing: 4px;
+      color: #777;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: Georgia, serif;
+      font-size: 48px;
+      font-weight: normal;
+      margin-bottom: 15px;
+    }
+
+    .line {
+      width: 50px;
+      height: 1px;
+      background: #555;
+      margin: 0 auto 25px;
+    }
+
+    .text {
+      color: #aaa;
+      font-size: 14px;
+      line-height: 1.8;
+      margin-bottom: 35px;
+    }
+
+    /* MUSIC PLAYER */
+
+    .music-box {
+      border: 1px solid #333;
+      padding: 20px;
+      margin: 0 auto 35px;
+      background: #151515;
+    }
+
+    .music-title {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: #777;
+      margin-bottom: 15px;
+    }
+
+    .music-player {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .music-player button {
+      width: 34px;
+      height: 34px;
+
+      background: transparent;
+      border: 1px solid #444;
+
+      color: #aaa;
+      font-size: 11px;
+
+      cursor: pointer;
+    }
+
+    .music-player button:hover {
+      color: #eee;
+      border-color: #777;
+    }
+
+    .music-info {
+      text-align: left;
+      overflow: hidden;
+    }
+
+    .song-name {
+      color: #aaa;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .music-status {
+      color: #555;
+      font-size: 8px;
+      letter-spacing: 1px;
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+
+    .quote {
+      color: #777;
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .footer {
+      margin-top: 45px;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: #444;
+    }
+
+    .next-button {
+      display: inline-block;
+      margin-top: 35px;
+
+      color: #777;
+      text-decoration: none;
+
+      font-size: 11px;
+      letter-spacing: 2px;
+
+      border: 1px solid #333;
+      padding: 12px 18px;
+    }
+
+    .next-button:hover {
+      color: #eee;
+      border-color: #777;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="label">
+      ARCHIVE_01
+    </div>
+
+    <h1>
+      for what we once were
+    </h1>
+
+    <div class="line"></div>
+
+    <p class="text">
+      some things are not meant to stay forever.<br>
+      but that doesn't mean they meant nothing.
+    </p>
+
+
+    <!-- MUSIC -->
+
+    <div class="music-box">
+
+      <div class="music-title">
+        PLAY THIS WHILE READING
+      </div>
+
+      <div class="music-player">
+
+        <button id="playBtn">
+          ▶
+        </button>
+
+        <div class="music-info">
+
+          <div class="song-name">
+            a little piece of us
+          </div>
+
+          <div class="music-status">
+            paused
+          </div>
+
+        </div>
+
+      </div>
+
+      <audio id="music" loop>
+        <source src="music/lagu.mp3" type="audio/mpeg">
+      </audio>
+
+    </div>
+
+
+    <p class="quote">
+      "maybe this is where we finally learn<br>
+      how to let go."
+    </p>
+
+    <div class="footer">
+      archived · 2026
+    </div>
+
+    <a href="beginning.html" class="next-button">
+      klik untuk melanjutkan →
+    </a>
+
+  </div>
+
+
+  <!-- MUSIC SCRIPT -->
+
+  <script>
+
+    const music = document.getElementById("music");
+    const playBtn = document.getElementById("playBtn");
+    const status = document.querySelector(".music-status");
+
+    // mengambil posisi lagu yang terakhir disimpan
+    const savedTime = localStorage.getItem("musicTime");
+
+    if (savedTime) {
+
+      music.addEventListener("loadedmetadata", function () {
+
+        music.currentTime = parseFloat(savedTime);
+
+      });
+
+    }
+
+
+    // menyimpan posisi lagu
+    music.addEventListener("timeupdate", function () {
+
+      localStorage.setItem("musicTime", music.currentTime);
+
+    });
+
+
+    // tombol play / pause
+    playBtn.addEventListener("click", function () {
+
+      if (music.paused) {
+
+        music.play();
+
+        playBtn.textContent = "Ⅱ";
+        status.textContent = "playing";
+
+      } else {
+
+        music.pause();
+
+        playBtn.textContent = "▶";
+        status.textContent = "paused";
+
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>

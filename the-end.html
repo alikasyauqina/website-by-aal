@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>05 — The End</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #111;
+      color: #eee;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 25px;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 600px;
+    }
+
+    .label {
+      font-size: 10px;
+      letter-spacing: 4px;
+      color: #555;
+      margin-bottom: 30px;
+    }
+
+    h1 {
+      font-family: Georgia, serif;
+      font-size: 42px;
+      font-weight: normal;
+      line-height: 1.3;
+      margin-bottom: 30px;
+    }
+
+    .line {
+      width: 45px;
+      height: 1px;
+      background: #444;
+      margin: 0 auto 35px;
+    }
+
+    p {
+      color: #999;
+      font-size: 14px;
+      line-height: 2;
+      margin-bottom: 20px;
+    }
+
+    .final {
+      color: #eee;
+      font-family: Georgia, serif;
+      font-size: 18px;
+      margin-top: 35px;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 50px;
+      color: #777;
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 2px;
+      border: 1px solid #333;
+      padding: 12px 18px;
+    }
+
+    .button:hover {
+      color: #eee;
+      border-color: #777;
+    }
+
+    .music-player {
+      position: fixed;
+      top: 25px;
+      right: 25px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      background: rgba(17, 17, 17, 0.95);
+      border: 1px solid #333;
+      width: 190px;
+      z-index: 10;
+      text-align: left;
+    }
+
+    .music-player button {
+      width: 30px;
+      height: 30px;
+      background: transparent;
+      border: 1px solid #444;
+      color: #aaa;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .music-player button:hover {
+      color: #eee;
+      border-color: #777;
+    }
+
+    .music-info {
+      overflow: hidden;
+    }
+
+    .music-title {
+      color: #aaa;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .music-status {
+      color: #555;
+      font-size: 8px;
+      letter-spacing: 1px;
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="music-player">
+    <button id="playBtn">▶</button>
+
+    <div class="music-info">
+      <div class="music-title">a little piece of us</div>
+      <div class="music-status">paused</div>
+    </div>
+
+    <audio id="music" loop>
+      <source src="music/lagu.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <div class="container">
+
+    <div class="label">
+      05 — THE END
+    </div>
+
+    <h1>
+      this is where i let you go.
+    </h1>
+
+    <div class="line"></div>
+
+    <p>
+      thank you for being a part of my story.
+    </p>
+
+    <p>
+      for the memories, the conversations,
+      the laughter, and even the things
+      that hurt more than i expected.
+    </p>
+
+    <p>
+      i don't know where life will take us
+      from here.
+      but i know that i don't want to keep
+      waiting for something that may never come.
+    </p>
+
+    <p>
+      so this isn't goodbye with anger.
+      it's goodbye with acceptance.
+    </p>
+
+    <p class="final">
+      i loved you.<br>
+      and now, i choose myself.
+    </p>
+
+    <a href="letting-go.html" class="button">
+      ← kembali
+    </a>
+	<div class="signature">
+  made by aal
+</div>
+
+  </div>
+
+  <script>
+    const music = document.getElementById("music");
+  const playBtn = document.getElementById("playBtn");
+  const status = document.querySelector(".music-status");
+
+  const savedTime = localStorage.getItem("musicTime");
+
+  if (savedTime) {
+    music.addEventListener("loadedmetadata", function () {
+      music.currentTime = parseFloat(savedTime);
+    });
+  }
+
+  music.addEventListener("timeupdate", function () {
+    localStorage.setItem("musicTime", music.currentTime);
+  });
+
+  playBtn.addEventListener("click", function () {
+    if (music.paused) {
+      music.play();
+      playBtn.textContent = "Ⅱ";
+      status.textContent = "playing";
+    } else {
+      music.pause();
+      playBtn.textContent = "▶";
+      status.textContent = "paused";
+    }
+  });
+
+  // otomatis melanjutkan lagu dari halaman sebelumnya
+  window.addEventListener("load", function () {
+    music.play().then(function () {
+      playBtn.textContent = "Ⅱ";
+      status.textContent = "playing";
+    }).catch(function () {
+      status.textContent = "click play";
+    });
+  });
+  </script>
+
+</body>
+</html>

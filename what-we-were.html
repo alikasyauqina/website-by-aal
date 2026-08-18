@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>02 — What We Were</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #111;
+      color: #eee;
+      font-family: Arial, sans-serif;
+      padding: 60px 30px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .label {
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: #555;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-family: Georgia, serif;
+      font-size: 38px;
+      font-weight: normal;
+      line-height: 1.3;
+      margin-bottom: 30px;
+    }
+
+    .line {
+      width: 45px;
+      height: 1px;
+      background: #444;
+      margin-bottom: 35px;
+    }
+
+    p {
+      color: #999;
+      font-size: 14px;
+      line-height: 2;
+      margin-bottom: 22px;
+    }
+
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 70px;
+    }
+
+    .button {
+      color: #777;
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 2px;
+      border: 1px solid #333;
+      padding: 12px 18px;
+    }
+
+    .button:hover {
+      color: #eee;
+      border-color: #777;
+    }
+
+    /* MUSIC PLAYER */
+
+    .music-player {
+      position: fixed;
+      top: 25px;
+      right: 25px;
+
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      padding: 10px 14px;
+
+      background: rgba(17, 17, 17, 0.95);
+      border: 1px solid #333;
+
+      width: 190px;
+      z-index: 10;
+    }
+
+    .music-player button {
+      width: 30px;
+      height: 30px;
+
+      background: transparent;
+      border: 1px solid #444;
+
+      color: #aaa;
+      font-size: 11px;
+
+      cursor: pointer;
+    }
+
+    .music-player button:hover {
+      color: #eee;
+      border-color: #777;
+    }
+
+    .music-info {
+      overflow: hidden;
+    }
+
+    .music-title {
+      color: #aaa;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .music-status {
+      color: #555;
+      font-size: 8px;
+      letter-spacing: 1px;
+
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- MUSIC PLAYER -->
+
+  <div class="music-player">
+
+    <button id="playBtn">
+      ▶
+    </button>
+
+    <div class="music-info">
+
+      <div class="music-title">
+        a little piece of us
+      </div>
+
+      <div class="music-status">
+        paused
+      </div>
+
+    </div>
+
+    <audio id="music" loop>
+      <source src="music/lagu.mp3" type="audio/mpeg">
+    </audio>
+
+  </div>
+
+
+  <!-- ISI HALAMAN -->
+
+  <div class="container">
+
+    <div class="label">
+      02 — WHAT WE WERE
+    </div>
+
+    <h1>
+      kita ini sebenarnya apasi?
+    </h1>
+
+    <div class="line"></div>
+
+    <p>
+      you were a part of my life.
+      there were days when talking to you
+      was the easiest part of my day.
+    </p>
+
+    <p>
+      ada kalanya aku merasa kita sangat dekat,
+      tapi ada juga kalanya aku berfikir
+      sebenarnya aku ini siapa buat kamu.
+    </p>
+
+    <p>
+      dan mungkin itu adalah bagian paling melelahkan.
+      bukan karena kita ga punya cerita,
+      tapi karena kita gapernah punya nama
+      untuk cerita itu.
+    </p>
+
+    <p>
+      sometimes you felt like home,
+      and sometimes you felt like someone
+      i was slowly losing.
+    </p>
+
+    <p>
+      and maybe that's why letting go feels so strange.
+      because i'm not only letting go of a person,
+      i'm letting go of a version of us
+      that i once believed in.
+    </p>
+
+    <div class="navigation">
+
+      <a href="beginning.html" class="button">
+        ← kembali
+      </a>
+
+      <a href="never-said.html" class="button">
+        selanjutnya →
+      </a>
+
+    </div>
+
+  </div>
+
+
+  <!-- MUSIC SCRIPT -->
+
+  <script>
+
+    const music = document.getElementById("music");
+    const playBtn = document.getElementById("playBtn");
+    const status = document.querySelector(".music-status");
+
+    // ambil posisi lagu terakhir
+    const savedTime = localStorage.getItem("musicTime");
+
+    if (savedTime) {
+
+      music.addEventListener("loadedmetadata", function () {
+
+        music.currentTime = parseFloat(savedTime);
+
+      });
+
+    }
+
+
+    // simpan posisi lagu
+    music.addEventListener("timeupdate", function () {
+
+      localStorage.setItem("musicTime", music.currentTime);
+
+    });
+
+
+    // tombol play / pause
+    playBtn.addEventListener("click", function () {
+
+      if (music.paused) {
+
+        music.play();
+
+        playBtn.textContent = "Ⅱ";
+        status.textContent = "playing";
+
+      } else {
+
+        music.pause();
+
+        playBtn.textContent = "▶";
+        status.textContent = "paused";
+
+      }
+
+    });
+
+
+    // otomatis lanjut dari halaman sebelumnya
+    window.addEventListener("load", function () {
+
+      music.play().then(function () {
+
+        playBtn.textContent = "Ⅱ";
+        status.textContent = "playing";
+
+      }).catch(function () {
+
+        status.textContent = "click play";
+
+      });
+
+    });
+
+  </script>
+
+</body>
+</html>
